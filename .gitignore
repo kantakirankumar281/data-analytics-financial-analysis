@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+*.db
+*.sqlite*
+/build*/
+
+# Local settings and temporary files
+.vscode/
+.idea/
+.pytest_cache/
+.mypy_cache/
+*.log
+*.tmp
+*.swp
+*~
+~$*
+*.zip
+
+# Credentials and private extracts
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+credentials.*
+secrets.*
+private/
+secrets/
+data/*
+!data/orders.csv
