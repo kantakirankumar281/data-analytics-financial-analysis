@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales &amp; refunds | 2025 financial review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#142f43;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;padding:30px 4% 50px;margin:auto}
+header,.controls,.head,.key,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{margin-bottom:22px}
+small,label,footer{font-size:13px;color:#496274}
+.eyebrow{letter-spacing:1.8px;color:#096d65;font-size:12px;font-weight:700;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.4px;line-height:1.2;margin:5px 0}
+h2{font-size:19px;letter-spacing:-.5px}
+.controls{align-items:end;gap:10px;justify-content:flex-start}
+select,button{font:inherit;cursor:pointer;border:1px solid #c4d0d9;border-radius:7px;padding:0 12px;background:white;color:#18384b;height:40px;font-size:14px}
+select{display:block;margin-top:4px}
+button{background:#11384a;color:white;border-color:#11384a}
+button:hover{background:#106b69}
+.cards,.charts{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:14px}
+article,section,details{border:1px solid #dae3e8;border-radius:13px;background:white;padding:20px;min-width:0}
+article{background:#122f47;color:white}article small{color:#e0eff6}article:first-child{background:#00675f;color:white}
+article:first-child small{color:#e0fff5}
+article b{display:block;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.8px;line-height:1.3;margin:6px 0}
+.charts{grid-template-columns:1.75fr 1fr;margin:16px 0}
+.key{font-size:12px;gap:12px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#087873;margin-right:5px}
+.key span+span:before{background:#ea9d54}
+.scroll{overflow:auto}
+svg{display:block;width:100%;min-width:520px;margin:10px 0}
+svg text{font-size:12px;fill:#4a6172}
+#focus{padding:10px 13px;background:#eff6f7;font-size:13px;border-radius:7px}
+#bars{margin:20px 0}
+.segment{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.track{height:9px;background:#edf2f4;border-radius:2px;margin:6px 0 14px}
+.track div{height:100%;background:#22618a;border-radius:2px}
+#peak{font-size:14px;border-top:1px solid #dae3e8;padding-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin-top:10px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #e3e9ec}
+th{color:#526b7d;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+#audit tr:last-child{background:#e5f4f0;font-weight:650;color:#005e57}
+#adjust{color:#874216;font-size:14px;font-weight:600}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:1000px){.charts{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){main{padding:18px 12px}.cards{gap:8px}article,section,details{padding:12px}article b{font-size:clamp(15px,4.4vw,21px)}select,button{padding:0 6px}.controls{gap:5px}small{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">Retail finance · 2025</div><h1>Sales &amp; refunds</h1><small>Simulated orders · January–December · USD</small></div>
+<div class="controls">
+<label>Category<select id="category"><option value="">All categories</option></select></label>
+<label>Channel<select id="channel"><option value="">All channels</option></select></label>
+<button id="pilot" type="button">Show online denim</button>
+<button id="reset" type="button">Reset</button>
+</div>
+</header>
+<noscript>Enable JavaScript to explore the report.</noscript>
+<div class="cards" aria-live="polite">
+<article>Net sales<b id="net"></b><small>After refunds</small></article>
+<article>Gross sales<b id="sales"></b><small id="orders"></small></article>
+<article>Refunds<b id="refunds"></b><small>Full refunds only</small></article>
+<article>Refund share<b id="share"></b><small>Refunds ÷ gross sales</small></article>
+</div>
+<div class="charts">
+<section>
+<div class="head"><h2>Monthly trends</h2><select id="measure" aria-label="Monthly trend"><option value="amount">Sales and refunds</option><option value="rate">Refund share</option></select></div>
+<div class="key" id="legend" style="justify-content:flex-start;margin-top:8px"><span>Net sales</span><span>Refunds</span></div>
+<small id="hint">Full bar = gross sales. Select a month to see the amounts.</small>
+<div class="scroll"><svg id="trend" viewBox="0 0 630 236" role="group" aria-label="Monthly financial trend"></svg></div>
+<p id="focus" aria-live="polite"></p>
+</section>
+<section><h2 id="rankTitle">Refunds by category</h2><small id="rankNote"></small><div id="bars"></div><p id="peak"></p></section>
+</div>
+<section>
+<div class="head"><h2>Order reconciliation</h2><span id="adjust"></span></div>
+<small>Subtract extra copies from the source to match the KPI cards.</small>
+<div class="scroll"><table><thead><tr><th>Record set</th><th>Rows</th><th>Gross sales</th><th>Refunds</th><th>Net sales</th></tr></thead><tbody id="audit"></tbody></table></div>
+</section>
+<details><summary>Monthly figures and refund shares</summary>
+<div class="scroll"><table><thead><tr><th>Month</th><th>Orders</th><th>Gross sales</th><th>Refunds</th><th>Net sales</th><th>Refund share</th></tr></thead><tbody id="monthly"></tbody></table></div>
+</details>
+<footer><span>Source · data/orders.csv · Grouped by purchase month, not settlement date.</span><span>Kiran Kumar Kanta</span></footer>
+</main>
+<script>
+"use strict";
+// Snapshot from src/analyze.py validate(). Each group holds unique and duplicate amounts in cents.
+// Month, category, channel, unique count, sales, refunds, extra count, extra sales, extra refunds.
+const groups = [
+  [1, "Bags", "Store", 122, 905340, 22120, 0, 0, 0],
+  [1, "Bags", "Web", 221, 1647150, 39500, 4, 30810, 0],
+  [1, "Denim", "Store", 212, 1762200, 338200, 1, 8010, 0],
+  [1, "Denim", "Web", 338, 2815960, 893560, 1, 8900, 8900],
+  [1, "Knitwear", "Store", 170, 940460, 72570, 1, 5900, 0],
+  [1, "Knitwear", "Web", 249, 1380010, 177590, 2, 10620, 0],
+  [1, "Outerwear", "Store", 82, 1301300, 145340, 1, 16900, 0],
+  [1, "Outerwear", "Web", 137, 2156440, 359970, 0, 0, 0],
+  [1, "Sneakers", "Store", 189, 2130100, 217770, 0, 0, 0],
+  [1, "Sneakers", "Web", 270, 3040450, 592620, 2, 23800, 11900],
+  [2, "Bags", "Store", 116, 854780, 45030, 0, 0, 0],
+  [2, "Bags", "Web", 196, 1461500, 97170, 1, 7900, 0],
+  [2, "Denim", "Store", 189, 1567290, 186900, 0, 0, 0],
+  [2, "Denim", "Web", 318, 2684240, 663050, 2, 16020, 0],
+  [2, "Knitwear", "Store", 145, 801220, 49560, 0, 0, 0],
+  [2, "Knitwear", "Web", 210, 1175280, 135110, 0, 0, 0],
+  [2, "Outerwear", "Store", 82, 1291160, 43940, 0, 0, 0],
+  [2, "Outerwear", "Web", 133, 2112500, 288990, 3, 43940, 13520],
+  [2, "Sneakers", "Store", 194, 2164610, 158270, 2, 23800, 11900],
+  [2, "Sneakers", "Web", 288, 3188010, 627130, 0, 0, 0],
+  [3, "Bags", "Store", 151, 1123380, 21330, 1, 7900, 0],
+  [3, "Bags", "Web", 211, 1580790, 129560, 0, 0, 0],
+  [3, "Denim", "Store", 216, 1800470, 195800, 0, 0, 0],
+  [3, "Denim", "Web", 304, 2559640, 640800, 0, 0, 0],
+  [3, "Knitwear", "Store", 158, 875560, 71980, 1, 5310, 0],
+  [3, "Knitwear", "Web", 274, 1517480, 185850, 3, 16520, 0],
+  [3, "Outerwear", "Store", 103, 1642680, 141960, 0, 0, 0],
+  [3, "Outerwear", "Web", 138, 2178410, 353210, 0, 0, 0],
+  [3, "Sneakers", "Store", 188, 2113440, 188020, 1, 11900, 0],
+  [3, "Sneakers", "Web", 303, 3392690, 528360, 1, 10710, 0],
+  [4, "Bags", "Store", 130, 972490, 45820, 0, 0, 0],
+  [4, "Bags", "Web", 215, 1584740, 98750, 1, 7110, 0],
+  [4, "Denim", "Store", 204, 1713250, 247420, 1, 8900, 0],
+  [4, "Denim", "Web", 331, 2763450, 773410, 1, 7120, 0],
+  [4, "Knitwear", "Store", 135, 749300, 54280, 0, 0, 0],
+  [4, "Knitwear", "Web", 213, 1187670, 132750, 2, 10620, 0],
+  [4, "Outerwear", "Store", 75, 1177930, 125060, 0, 0, 0],
+  [4, "Outerwear", "Web", 140, 2205450, 285610, 2, 33800, 0],
+  [4, "Sneakers", "Store", 191, 2137240, 262990, 2, 21420, 9520],
+  [4, "Sneakers", "Web", 264, 2973810, 527170, 1, 9520, 0],
+  [5, "Bags", "Store", 132, 984340, 14220, 0, 0, 0],
+  [5, "Bags", "Web", 220, 1638460, 142200, 1, 7900, 0],
+  [5, "Denim", "Store", 225, 1853870, 220720, 1, 8900, 0],
+  [5, "Denim", "Web", 345, 2889830, 767180, 1, 8900, 0],
+  [5, "Knitwear", "Store", 152, 848420, 85550, 0, 0, 0],
+  [5, "Knitwear", "Web", 272, 1507450, 172870, 0, 0, 0],
+  [5, "Outerwear", "Store", 107, 1691690, 185900, 0, 0, 0],
+  [5, "Outerwear", "Web", 152, 2406560, 365040, 0, 0, 0],
+  [5, "Sneakers", "Store", 178, 1988490, 235620, 0, 0, 0],
+  [5, "Sneakers", "Web", 297, 3316530, 762790, 3, 32130, 0],
+  [6, "Bags", "Store", 131, 978020, 46610, 1, 7110, 0],
+  [6, "Bags", "Web", 232, 1726940, 73470, 1, 7900, 0],
+  [6, "Denim", "Store", 205, 1729270, 180670, 2, 17800, 0],
+  [6, "Denim", "Web", 314, 2620160, 727130, 4, 30260, 8010],
+  [6, "Knitwear", "Store", 130, 722750, 84370, 0, 0, 0],
+  [6, "Knitwear", "Web", 255, 1407150, 174640, 0, 0, 0],
+  [6, "Outerwear", "Store", 95, 1517620, 182520, 0, 0, 0],
+  [6, "Outerwear", "Web", 146, 2328820, 393770, 0, 0, 0],
+  [6, "Sneakers", "Store", 165, 1833790, 198730, 1, 9520, 0],
+  [6, "Sneakers", "Web", 320, 3590230, 715190, 2, 23800, 0],
+  [7, "Bags", "Store", 158, 1186580, 12640, 2, 15010, 0],
+  [7, "Bags", "Web", 236, 1754590, 58460, 3, 22910, 0],
+  [7, "Denim", "Store", 193, 1612680, 186900, 1, 8900, 8900],
+  [7, "Denim", "Web", 349, 2923650, 759170, 1, 8900, 8900],
+  [7, "Knitwear", "Store", 157, 879100, 50150, 0, 0, 0],
+  [7, "Knitwear", "Web", 264, 1467920, 116820, 1, 5310, 0],
+  [7, "Outerwear", "Store", 90, 1431430, 109850, 1, 16900, 0],
+  [7, "Outerwear", "Web", 162, 2563730, 354900, 2, 30420, 0],
+  [7, "Sneakers", "Store", 185, 2094400, 236810, 2, 23800, 0],
+  [7, "Sneakers", "Web", 289, 3233230, 511700, 0, 0, 0],
+  [8, "Bags", "Store", 146, 1082300, 15800, 1, 7900, 0],
+  [8, "Bags", "Web", 237, 1758540, 80580, 1, 7900, 0],
+  [8, "Denim", "Store", 175, 1457820, 173550, 2, 16910, 0],
+  [8, "Denim", "Web", 361, 3021550, 840160, 1, 8010, 8010],
+  [8, "Knitwear", "Store", 162, 893850, 92040, 0, 0, 0],
+  [8, "Knitwear", "Web", 262, 1449040, 147500, 1, 5900, 0],
+  [8, "Outerwear", "Store", 99, 1575080, 157170, 0, 0, 0],
+  [8, "Outerwear", "Web", 177, 2815540, 408980, 3, 45630, 0],
+  [8, "Sneakers", "Store", 178, 1982540, 252280, 0, 0, 0],
+  [8, "Sneakers", "Web", 323, 3606890, 606900, 0, 0, 0],
+  [9, "Bags", "Store", 153, 1134440, 43450, 0, 0, 0],
+  [9, "Bags", "Web", 220, 1631350, 117710, 1, 7900, 0],
+  [9, "Denim", "Store", 206, 1704350, 240300, 0, 0, 0],
+  [9, "Denim", "Web", 328, 2739420, 783200, 0, 0, 0],
+  [9, "Knitwear", "Store", 150, 836030, 80830, 0, 0, 0],
+  [9, "Knitwear", "Web", 234, 1294460, 142780, 1, 5900, 0],
+  [9, "Outerwear", "Store", 81, 1291160, 82810, 0, 0, 0],
+  [9, "Outerwear", "Web", 130, 2075320, 393770, 0, 0, 0],
+  [9, "Sneakers", "Store", 197, 2209830, 218960, 0, 0, 0],
+  [9, "Sneakers", "Web", 262, 2928590, 518840, 1, 9520, 0],
+  [10, "Bags", "Store", 140, 1040430, 49770, 3, 22120, 0],
+  [10, "Bags", "Web", 240, 1786190, 144570, 1, 7900, 0],
+  [10, "Denim", "Store", 187, 1551270, 222500, 0, 0, 0],
+  [10, "Denim", "Web", 335, 2817740, 788540, 3, 24920, 17800],
+  [10, "Knitwear", "Store", 151, 836030, 61360, 1, 5900, 0],
+  [10, "Knitwear", "Web", 228, 1257880, 150450, 1, 4720, 4720],
+  [10, "Outerwear", "Store", 86, 1353690, 174070, 1, 16900, 0],
+  [10, "Outerwear", "Web", 158, 2524860, 334620, 2, 32110, 0],
+  [10, "Sneakers", "Store", 199, 2246720, 189210, 0, 0, 0],
+  [10, "Sneakers", "Web", 308, 3430770, 573580, 0, 0, 0],
+  [11, "Bags", "Store", 126, 936150, 30810, 0, 0, 0],
+  [11, "Bags", "Web", 209, 1558670, 59250, 1, 7110, 0],
+  [11, "Denim", "Store", 177, 1487190, 303490, 3, 24030, 0],
+  [11, "Denim", "Web", 318, 2681570, 760060, 1, 7120, 0],
+  [11, "Knitwear", "Store", 147, 815380, 100300, 1, 5900, 5900],
+  [11, "Knitwear", "Web", 219, 1202420, 203550, 1, 5900, 0],
+  [11, "Outerwear", "Store", 121, 1906320, 219700, 2, 32110, 0],
+  [11, "Outerwear", "Web", 143, 2267980, 395460, 3, 49010, 0],
+  [11, "Sneakers", "Store", 164, 1831410, 268940, 1, 11900, 0],
+  [11, "Sneakers", "Web", 296, 3296300, 656880, 2, 20230, 10710],
+  [12, "Bags", "Store", 137, 1015150, 74260, 1, 6320, 0],
+  [12, "Bags", "Web", 214, 1594220, 176170, 1, 7900, 0],
+  [12, "Denim", "Store", 203, 1695450, 270560, 3, 23140, 0],
+  [12, "Denim", "Web", 341, 2868470, 899790, 2, 16910, 8900],
+  [12, "Knitwear", "Store", 151, 849600, 100300, 0, 0, 0],
+  [12, "Knitwear", "Web", 255, 1426620, 217710, 2, 11800, 0],
+  [12, "Outerwear", "Store", 89, 1416220, 253500, 0, 0, 0],
+  [12, "Outerwear", "Web", 150, 2408250, 452920, 1, 16900, 0],
+  [12, "Sneakers", "Store", 165, 1854020, 322490, 1, 11900, 0],
+  [12, "Sneakers", "Web", 301, 3386740, 790160, 3, 35700, 0]
+];
+const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const byId = id => document.getElementById(id);
+const money = cents => (cents/100).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const count = n => n.toLocaleString("en-US");
+const percent = row => (100*row.refunds/row.sales).toFixed(2)+"%";
+const labels = (rows, index) => [...new Set(rows.map(row=>row[index]))].sort();
+const category = byId("category"), channel = byId("channel");
+for (const [control,index] of [[category,1],[channel,2]]) {
+  for (const value of labels(groups,index)) control.add(new Option(value,value));
+}
+
+function total(rows, offset=3) {
+  let orders=0, sales=0, refunds=0;
+  for (const row of rows) {
+    orders+=row[offset];
+    sales+=row[offset+1];
+    refunds+=row[offset+2];
+  }
+  return {orders,sales,refunds,net:sales-refunds};
+}
+
+function tableRow(label,row,showShare=false) {
+  const values=[label,count(row.orders),money(row.sales),money(row.refunds),money(row.net)];
+  if(showShare) values.push(percent(row));
+  return "<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+}
+
+let selectedMonth=11;
+function drawTrend(series) {
+  const maximum=Math.max(...series.map(row=>row.sales));
+  const unit=10**Math.floor(Math.log10(maximum/4));
+  const step=Math.ceil(maximum/4/unit)*unit;
+  const scale=value=>value*180/(step*4);
+  let marks="";
+  for(let i=0;i<=4;i++){
+    const y=200-45*i;
+    marks+='<path d="M68 '+y+' H626" stroke="#dae4e8"/><text x="60" y="'+(y+4)+'" text-anchor="end">$'+count(step*i/100)+'</text>';
+  }
+  series.forEach((row,i)=>{
+    const x=77+i*46, top=200-scale(row.sales);
+    marks+='<g tabindex="0" role="button" aria-label="'+months[i]+' '+money(row.net)+' net sales" style="cursor:pointer">'+
+      '<rect class="highlight" x="'+(x-7)+'" y="7" width="44" height="226" rx="5" fill="#087873" opacity="0"/>'+
+      '<rect x="'+x+'" y="'+top+'" width="30" height="'+scale(row.refunds)+'" fill="#ea9d54"/>'+
+      '<rect x="'+x+'" y="'+(200-scale(row.net))+'" width="30" height="'+scale(row.net)+'" fill="#087873"/>'+
+      '<text x="'+(x+15)+'" y="222" text-anchor="middle">'+months[i]+'</text></g>';
+  });
+  showMonths(series,marks);
+}
+
+function showMonths(series,marks){
+  const svg=byId("trend");
+  svg.innerHTML=marks;
+  const bars=svg.querySelectorAll("g");
+  function selectMonth(i){
+    selectedMonth=i;
+    const row=series[i];
+    bars.forEach((bar,j)=>bar.firstElementChild.setAttribute("opacity",i===j?".1":"0"));
+    byId("focus").textContent=months[i]+"  ·  Gross "+money(row.sales)+"  ·  Refunds "+money(row.refunds)+"  ·  Net "+money(row.net)+"  ·  Share "+percent(row);
+  }
+  bars.forEach((bar,i)=>{
+    bar.onclick=bar.onfocus=()=>selectMonth(i);
+    bar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectMonth(i)}};
+  });
+  selectMonth(selectedMonth);
+}
+
+function drawRate(series) {
+  const rates=series.map(row=>100*row.refunds/row.sales);
+  const top=Math.max(4,Math.ceil(Math.max(...rates)/4)*4);
+  const x=i=>80+47*i, y=value=>195-170*value/top;
+  const points=rates.map((v,i)=>x(i)+","+y(v)).join(" ");
+  let marks="";
+  for(let i=0;i<=4;i++){
+    const value=top*i/4;
+    marks+='<path d="M62 '+y(value)+' H620" stroke="#dae4e8"/><text x="54" y="'+(y(value)+4)+'" text-anchor="end">'+value+'%</text>';
+  }
+  marks+='<polyline fill="none" stroke="#1e67a0" stroke-width="3" points="'+points+'"/>';
+  rates.forEach((v,i)=>{
+    marks+='<g tabindex="0" role="button" aria-label="'+months[i]+' '+percent(series[i])+'" style="cursor:pointer">'+
+      '<rect x="'+(x(i)-22)+'" y="7" width="44" height="226" rx="5" fill="#087873" opacity="0"/>'+
+      '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="#1e67a0"/>'+
+      '<text x="'+x(i)+'" y="222" text-anchor="middle">'+months[i]+'</text></g>';
+  });
+  showMonths(series,marks);
+}
+
+function render(){
+  const rows=groups.filter(row=>(!category.value||row[1]===category.value)&&(!channel.value||row[2]===channel.value));
+  const unique=total(rows), extra=total(rows,6);
+  const source=Object.fromEntries(Object.keys(unique).map(k=>[k,unique[k]+extra[k]]));
+  for(const key of ["net","sales","refunds"]) byId(key).textContent=money(unique[key]);
+  byId("orders").textContent=count(unique.orders)+" unique orders";
+  byId("share").textContent=percent(unique);
+  byId("adjust").textContent=money(extra.net)+" net overstatement removed";
+  byId("audit").innerHTML=tableRow("Source",source)+tableRow("Extra copies",extra)+tableRow("Unique orders",unique);
+  const series=months.map((_,i)=>total(rows.filter(row=>row[0]===i+1)));
+  const rateView=byId("measure").value==="rate";
+  byId("legend").style.display=rateView?"none":"flex";
+  byId("hint").textContent=(rateView?"Refunds as a share of gross sales.":"Full bar = gross sales.")+" Select a month to see the amounts.";
+  if(rateView) drawRate(series);
+  else drawTrend(series);
+  byId("monthly").innerHTML=series.map((row,i)=>tableRow(months[i],row,true)).join("");
+  const peak=series.reduce((best,row,i)=>row.refunds/row.sales>series[best].refunds/series[best].sales?i:best,0);
+  byId("peak").textContent="Highest refund share: "+months[peak]+" at "+percent(series[peak])+" of sales.";
+  const index=category.value?2:1;
+  const ranking=labels(rows,index).map(name=>({name,...total(rows.filter(row=>row[index]===name))}))
+    .sort((a,b)=>b.refunds-a.refunds);
+  byId("rankTitle").textContent="Refunds by "+(index===1?"category":"channel");
+  byId("rankNote").textContent="Share of filtered refund dollars · "+(category.value||"All categories")+" / "+(channel.value||"All channels");
+  byId("bars").innerHTML=ranking.map(row=>{
+    const share=unique.refunds?100*row.refunds/unique.refunds:0;
+    return '<div class="segment"><span>'+row.name+' · '+share.toFixed(1)+'%</span><strong>'+money(row.refunds)+'</strong></div>'+
+      '<div class="track"><div style="width:'+share+'%"></div></div>';
+  }).join("");
+}
+function select(channelValue,categoryValue){
+  channel.value=channelValue;
+  category.value=categoryValue;
+  render();
+}
+category.onchange=channel.onchange=byId("measure").onchange=render;
+byId("pilot").onclick=()=>select("Web","Denim");
+byId("reset").onclick=()=>{byId("measure").value="amount";selectedMonth=11;select("","")};
+render();
+</script>
+</body>
+</html>

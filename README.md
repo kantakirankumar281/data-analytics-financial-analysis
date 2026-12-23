@@ -2,6 +2,8 @@
 
 **Project author** · Kiran Kumar Kanta
 
+**[Download the interactive dashboard](https://github.com/kantakirankumar281/data-analytics-financial-analysis/raw/refs/heads/main/dashboard.html)** and open the saved HTML file in a browser. Filter by category or channel to compare monthly sales, refund shares and duplicate adjustments. The dashboard works offline using a 2025 snapshot aggregated from this project's order file.
+
 Counting all 24,120 rows in the simulated 2025 order extract would overstate net sales by **$10,202.30**. This analysis traces the difference to repeated records, then examines how refunds affected sales across months and product categories.
 
 ## Business problem
